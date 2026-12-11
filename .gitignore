@@ -1,0 +1,6 @@
+harness.exe
+harness.exe~
+harnessd.exe
+*.db
+*.db-shm
+*.db-wal

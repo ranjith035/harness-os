@@ -107,7 +107,7 @@ func TestExecCommandPolicyApprovalGate(t *testing.T) {
 	}
 	if _, err := deniedRunner.execTool(ctx, provider.ToolCall{
 		Name:      "exec_command",
-		Arguments: map[string]any{"command": "cmd", "args": []any{"/c", "echo", "hi"}},
+		Arguments: map[string]any{"command": "go", "args": []any{"version"}},
 	}); err == nil {
 		t.Fatal("expected exec_command to be rejected when user denies approval")
 	}
@@ -124,7 +124,7 @@ func TestExecCommandPolicyApprovalGate(t *testing.T) {
 	}
 	out, err := allowedRunner.execTool(ctx, provider.ToolCall{
 		Name:      "exec_command",
-		Arguments: map[string]any{"command": "cmd", "args": []any{"/c", "echo", "harness-ok"}},
+		Arguments: map[string]any{"command": "go", "args": []any{"version"}},
 	})
 	if err != nil || out == "" {
 		t.Fatalf("expected exec_command to succeed when approved, got out=%q err=%v", out, err)
